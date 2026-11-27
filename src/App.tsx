@@ -32,7 +32,7 @@ function renderPropertyCard(property: Property, lang: Lang, index: number) {
       <div className="relative aspect-[4/3] bg-gray-100">
         {property.images.length > 0 ? (
           <img
-            src={`properties/${property.images[0]}`}
+            src={property.images[0].startsWith("data:") ? property.images[0] : `properties/${property.images[0]}`}
             alt={title}
             className="w-full h-full object-cover"
           />
