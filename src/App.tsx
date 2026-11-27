@@ -8,7 +8,7 @@ import { decryptVipProperties } from "./lib/vip";
 
 type Lang = "ja" | "en";
 
-function renderPropertyCard(property: Property, lang: Lang, index: number) {
+function renderPropertyCard(property: Property, lang: Lang, index: number, onSelect?: (p: Property) => void) {
   const en = lang === "en";
   const title = en && property.titleEn ? property.titleEn : property.title;
   const price = en && property.priceEn ? property.priceEn : property.price;
@@ -27,7 +27,8 @@ function renderPropertyCard(property: Property, lang: Lang, index: number) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05 }}
-      className="bg-paper rounded-3xl overflow-hidden border border-gray-100 shadow-sm flex flex-col text-left"
+      className="bg-paper rounded-3xl overflow-hidden border border-gray-100 shadow-sm flex flex-col text-left cursor-pointer"
+      onClick={() => onSelect?.(property)}
     >
       <div className="relative aspect-[4/3] bg-gray-100">
         {property.images.length > 0 ? (
@@ -66,6 +67,9 @@ function renderPropertyCard(property: Property, lang: Lang, index: number) {
             ))}
           </div>
         )}
+        <p className="mt-4 text-sm text-brand font-medium flex items-center gap-1">
+          {en ? "View details" : "詳細を見る"} <ChevronRight size={16} />
+        </p>
       </div>
     </motion.article>
   );
@@ -85,6 +89,7 @@ export default function App() {
   });
   const [vipPassword, setVipPassword] = useState("");
   const [vipProperties, setVipProperties] = useState<Property[] | null>(null);
+  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [vipError, setVipError] = useState(false);
   const [vipBusy, setVipBusy] = useState(false);
   const { scrollY } = useScroll();
@@ -606,7 +611,7 @@ className="max-w-3xl mx-auto text-center border border-dashed border-gray-300 ro
 </motion.div>
 ): (
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto mb-16">
-{properties.map((property, i) => renderPropertyCard(property, lang, i))}
+{properties.map((property, i) => renderPropertyCard(property, lang, i, setSelectedProperty))}
 </div>
 )}
 
@@ -651,12 +656,91 @@ className="px-6 py-3 bg-brand text-white rounded-xl font-medium tracking-wide ho
 <p className="text-gray-300">{t("現在、VIP案件の公開はありません。", "No VIP listings are currently available.")}</p>
 ): (
 <div className="grid grid-cols-1 gap-6">
-{vipProperties.map((property, i) => renderPropertyCard(property, lang, i))}
+{vipProperties.map((property, i) => renderPropertyCard(property, lang, i, setSelectedProperty))}
 </div>
 )}
 </motion.div>
 </div>
 </section>
+
+{/* Property Detail Modal */}
+{selectedProperty && (() => {
+  const p = selectedProperty;
+  const title = !ja && p.titleEn ? p.titleEn : p.title;
+  const price = !ja && p.priceEn ? p.priceEn : p.price;
+  const location = !ja && p.locationEn ? p.locationEn : p.location;
+  const area = !ja && p.areaEn ? p.areaEn : p.area;
+  const status = !ja && p.statusEn ? p.statusEn : p.status;
+  const description = !ja && p.descriptionEn ? p.descriptionEn : p.description;
+  const features = !ja && p.featuresEn ? p.featuresEn : p.features;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true">
+      <div className="absolute inset-0 bg-black/60" onClick={() => setSelectedProperty(null)} />
+      <div className="relative bg-white w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl shadow-xl">
+        <button
+          onClick={() => setSelectedProperty(null)}
+          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors"
+          aria-label={t("閉じる", "Close")}
+        >
+          <X size={20} />
+        </button>
+        {p.images.length > 0 ? (
+          <img
+            src={p.images[0].startsWith("data:") ? p.images[0] : `properties/${p.images[0]}`}
+            alt={title}
+            className="w-full aspect-[16/9] object-cover"
+          />
+        ) : (
+          <div className="w-full aspect-[16/9] bg-gray-100 flex items-center justify-center text-gray-300">
+            <Home size={56} />
+          </div>
+        )}
+        <div className="p-6 md:p-10">
+          <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4 ${
+            status === "販売中" || status === "For Sale" ? "bg-brand text-white" :
+            status === "商談中" || status === "In Negotiation" ? "bg-amber-500 text-white" : "bg-gray-500 text-white"
+          }`}>
+            {status}
+          </span>
+          <h3 className="font-serif text-2xl md:text-3xl font-medium mb-2">{title}</h3>
+          <p className="font-serif text-3xl text-brand mb-6">{price}</p>
+          <div className="space-y-2 text-sm text-gray-600 mb-6">
+            <p className="flex items-center gap-2"><MapPin size={16} className="text-gray-400" /> {location}</p>
+            <p className="flex items-center gap-2"><BedDouble size={16} className="text-gray-400" /> {p.layout}</p>
+            <p className="flex items-center gap-2"><Ruler size={16} className="text-gray-400" /> {area}</p>
+          </div>
+          <p className="text-gray-600 leading-relaxed mb-6">{description}</p>
+          {features && features.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-8">
+              {features.map((feature) => (
+                <span key={feature} className="px-3 py-1 bg-paper border border-gray-200 rounded-full text-xs text-gray-600">
+                  {feature}
+                </span>
+              ))}
+            </div>
+          )}
+          {p.details && p.details.length > 0 && (
+            <div className="border border-gray-200 rounded-2xl overflow-hidden mb-8">
+              {p.details.map((d, i) => (
+                <div key={i} className={`grid grid-cols-[110px_1fr] md:grid-cols-[180px_1fr] text-sm ${i % 2 === 0 ? "bg-paper" : "bg-white"}`}>
+                  <div className="px-4 py-3 font-medium text-gray-500 border-r border-gray-200">{!ja && d.labelEn ? d.labelEn : d.label}</div>
+                  <div className="px-4 py-3 text-gray-700">{!ja && d.valueEn ? d.valueEn : d.value}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          <a
+            href="#contact"
+            onClick={() => setSelectedProperty(null)}
+            className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-medium tracking-wide hover:bg-brand transition-colors duration-300"
+          >
+            {t("この物件について問い合わせる", "Enquire about this property")} <ChevronRight size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+})()}
 
 {/* Books Section */}
 <section id="books" className="py-24 md:py-32 bg-paper">
@@ -768,7 +852,7 @@ const message = formData.get('message');
 const subject = encodeURIComponent(`${name}様より`);
 const body = encodeURIComponent(`お名前: ${name}\nメールアドレス: ${email}\n\n\n${message}`);
 
-window.location.href = `mailto:222gatto.felice222@gmail.com?subject=${subject}&body=${body}`;
+window.location.href = `mailto:lit-japan@muse.ai?subject=${subject}&body=${body}`;
 }}
 className="space-y-6"
 >
