@@ -696,6 +696,18 @@ className="px-6 py-3 bg-brand text-white rounded-xl font-medium tracking-wide ho
           </div>
         )}
         <div className="p-6 md:p-10">
+          {p.images.length > 1 && (
+            <div className="grid grid-cols-3 gap-2 mb-6">
+              {p.images.slice(1).map((src, i) => (
+                <img
+                  key={i}
+                  src={src.startsWith("data:") ? src : `properties/${src}`}
+                  alt={title}
+                  className="w-full aspect-[4/3] object-cover rounded-xl"
+                />
+              ))}
+            </div>
+          )}
           <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wide mb-4 ${
             status === "販売中" || status === "For Sale" ? "bg-brand text-white" :
             status === "商談中" || status === "In Negotiation" ? "bg-amber-500 text-white" : "bg-gray-500 text-white"
