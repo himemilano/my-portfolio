@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { ShoppingBag, Building, Home, MapPin, Phone, ChevronRight, Menu, X, Sparkles, BookOpen, BedDouble, Ruler, ExternalLink, Lock } from "lucide-react";
+import { ShoppingBag, Building, Home, MapPin, Phone, ChevronRight, Menu, X, Sparkles, BookOpen, BedDouble, Ruler, ExternalLink, Lock, Youtube } from "lucide-react";
 import { useState, useEffect, type FormEvent } from "react";
 import { logoBase64 } from "./logoBase64";
 import { properties, type Property } from "./data/properties";
@@ -135,6 +135,7 @@ export default function App() {
     { name: "Real Estate", href: "#real-estate" },
     { name: "Properties", href: "#properties" },
     { name: "Books", href: "#books" },
+    { name: "Media", href: "#media" },
     { name: "Company", href: "#company" },
     { name: "Contact", href: "#contact" },
   ];
@@ -784,6 +785,14 @@ className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl
 >
 {t("Tranquil Flora 紹介ページを見る", "Visit the Tranquil Flora page")} <ExternalLink size={18} />
 </a>
+<a
+href="https://www.amazon.com/dp/B0HT7ZXPN0"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 ml-0 mt-3 sm:mt-0 sm:ml-3 bg-brand text-white rounded-xl font-medium tracking-wide hover:bg-ink transition-colors duration-300"
+>
+{t("Amazonで購入する", "Buy on Amazon")} <ExternalLink size={18} />
+</a>
 </motion.div>
 
 <motion.div
@@ -810,6 +819,66 @@ className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl
 {t("Amazonで見る", "View on Amazon")} <ExternalLink size={18} />
 </a>
 </motion.div>
+</div>
+</section>
+
+{/* Media Section */}
+<section id="media" className="py-24 md:py-32 bg-white">
+<div className="container mx-auto px-6 md:px-12">
+<div className="text-center mb-16">
+<h2 className="font-serif text-3xl md:text-5xl mb-4">Media</h2>
+<p className="text-gray-500 tracking-wide">{t("YouTubeチャンネル", "Our YouTube channels")}</p>
+</div>
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+<motion.div
+initial={{ opacity: 0, y: 30}}
+whileInView={{ opacity: 1, y: 0}}
+viewport={{ once: true}}
+className="bg-paper rounded-3xl p-8 md:p-10 shadow-sm border border-gray-100"
+>
+<div className="w-14 h-14 bg-brand/10 text-brand rounded-full flex items-center justify-center mb-6">
+<Youtube size={28} />
+</div>
+<h3 className="font-serif text-2xl mb-2">Japan Kids Compass</h3>
+<p className="text-sm text-gray-500 mb-4 tracking-wide">{t("英語チャンネル／日本の子育てと教育", "English channel / Japanese parenting & education")}</p>
+<p className="text-gray-600 leading-relaxed mb-8">
+{t("「日本人はどう育つのか」を、子育て・考え方・おもてなし・マナー・治安の面から、英語で世界の子育て世代へ届けるチャンネルです。", "How do Japanese children grow up? Parenting, mindset, hospitality, manners and safety in Japan, explained in English for parents around the world.")}
+</p>
+<a
+href="https://youtube.com/@jkc_japan_kids_compass"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-medium tracking-wide hover:bg-brand transition-colors duration-300"
+>
+{t("YouTubeで見る", "Watch on YouTube")} <ExternalLink size={18} />
+</a>
+</motion.div>
+
+<motion.div
+initial={{ opacity: 0, y: 30}}
+whileInView={{ opacity: 1, y: 0}}
+viewport={{ once: true}}
+className="bg-paper rounded-3xl p-8 md:p-10 shadow-sm border border-gray-100"
+>
+<div className="w-14 h-14 bg-brand/10 text-brand rounded-full flex items-center justify-center mb-6">
+<Youtube size={28} />
+</div>
+<h3 className="font-serif text-2xl mb-2">Japanese Cooking Wisdom</h3>
+<p className="text-sm text-gray-500 mb-4 tracking-wide">{t("英語チャンネル／日本の家庭料理", "English channel / Japanese home cooking")}</p>
+<p className="text-gray-600 leading-relaxed mb-8">
+{t("海外のスーパーで買える日本食材で、「日本に来なくても日本で食べるレベル」の家庭料理を教えるチャンネルです。冷凍技術とスパイスの科学も織り交ぜてお届けします。", "Real Japanese home cooking made with ingredients from your local supermarket abroad — with the science of freezing techniques and spices woven in.")}
+</p>
+<a
+href="https://youtube.com/@japanesecookingwisdom"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-medium tracking-wide hover:bg-brand transition-colors duration-300"
+>
+{t("YouTubeで見る", "Watch on YouTube")} <ExternalLink size={18} />
+</a>
+</motion.div>
+</div>
 </div>
 </section>
 
