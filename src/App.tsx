@@ -784,7 +784,31 @@ className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl
 >
 {t("Tranquil Flora 紹介ページを見る", "Visit the Tranquil Flora page")} <ExternalLink size={18} />
 </a>
-<p className="text-sm text-gray-400 mt-8">{t("小説作品も準備中です。出版の際はこちらでお知らせします。", "A novel is also in preparation. We will announce it here upon publication.")}</p>
+</motion.div>
+
+<motion.div
+initial={{ opacity: 0, y: 30}}
+whileInView={{ opacity: 1, y: 0}}
+viewport={{ once: true}}
+className="max-w-3xl mx-auto bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 mt-8"
+>
+<div className="w-14 h-14 bg-brand/10 text-brand rounded-full flex items-center justify-center mb-6">
+<BookOpen size={28} />
+</div>
+<h3 className="font-serif text-2xl mb-2">The Alpha&apos;s Regret</h3>
+<p className="text-sm text-gray-500 mb-4 tracking-wide">{t("Silver Creek Shifters 第1巻・A Rejected Mate Romance（Amazon KDP・ペーパーバック、全212ページ）", "Silver Creek Shifters, Book 1 · A Rejected Mate Romance (Amazon KDP paperback, 212 pages)")}</p>
+<p className="text-gray-600 leading-relaxed mb-4">
+{t("運命の番であるアルファのニコラスに公の場で拒絶され、群れを追われたエレナ。禁断の森へ逃れた彼女の中で、眠っていた古の血が目覚め始める——裏切りと贖罪、真実の探求を描くパラノーマル・ロマンスです。", "Rejected in public by her fated mate, Alpha Nicholas, Elena is cast out of her pack. Fleeing into the forbidden woods, she awakens a dormant ancient bloodline — a paranormal romance of betrayal, redemption, and the search for truth.")}
+</p>
+<p className="text-sm text-gray-500 mb-8">{t("著者：Hiroyoshi Matsui ／ 価格：$15.99 ／ 続編も執筆中です。", "By Hiroyoshi Matsui / $15.99 / A sequel is also in the works.")}</p>
+<a
+href="https://www.amazon.com/dp/B0HT8PJT5J"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-medium tracking-wide hover:bg-brand transition-colors duration-300"
+>
+{t("Amazonで見る", "View on Amazon")} <ExternalLink size={18} />
+</a>
 </motion.div>
 </div>
 </section>
