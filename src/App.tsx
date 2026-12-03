@@ -786,7 +786,7 @@ className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl
 {t("Tranquil Flora 紹介ページを見る", "Visit the Tranquil Flora page")} <ExternalLink size={18} />
 </a>
 <a
-href="https://www.amazon.com/dp/B0HT7ZXPN0"
+href="https://www.amazon.com/dp/B0HT7ZXPNL"
 target="_blank"
 rel="noopener noreferrer"
 className="inline-flex items-center gap-2 px-6 py-3 ml-0 mt-3 sm:mt-0 sm:ml-3 bg-brand text-white rounded-xl font-medium tracking-wide hover:bg-ink transition-colors duration-300"
