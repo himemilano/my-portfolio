@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { ShoppingBag, Building, Home, MapPin, Phone, ChevronRight, Menu, X, Sparkles, BookOpen, BedDouble, Ruler, ExternalLink, Lock, Youtube } from "lucide-react";
+import { ShoppingBag, Building, Home, MapPin, Phone, ChevronRight, Menu, X, Sparkles, BookOpen, BedDouble, Ruler, ExternalLink, Lock, Youtube, Instagram } from "lucide-react";
 import { useState, useEffect, type FormEvent } from "react";
 import { logoBase64 } from "./logoBase64";
 import { properties, type Property } from "./data/properties";
@@ -853,6 +853,14 @@ className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl
 >
 {t("YouTubeで見る", "Watch on YouTube")} <ExternalLink size={18} />
 </a>
+<a
+href="https://www.instagram.com/japankidscompass"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 ml-3 border border-gray-300 text-ink rounded-xl font-medium tracking-wide hover:bg-brand hover:text-white hover:border-brand transition-colors duration-300"
+>
+<Instagram size={18} /> Instagram
+</a>
 </motion.div>
 
 <motion.div
@@ -876,6 +884,14 @@ rel="noopener noreferrer"
 className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-white rounded-xl font-medium tracking-wide hover:bg-brand transition-colors duration-300"
 >
 {t("YouTubeで見る", "Watch on YouTube")} <ExternalLink size={18} />
+</a>
+<a
+href="https://www.instagram.com/japanesecookingwisdom"
+target="_blank"
+rel="noopener noreferrer"
+className="inline-flex items-center gap-2 px-6 py-3 ml-3 border border-gray-300 text-ink rounded-xl font-medium tracking-wide hover:bg-brand hover:text-white hover:border-brand transition-colors duration-300"
+>
+<Instagram size={18} /> Instagram
 </a>
 </motion.div>
 </div>
